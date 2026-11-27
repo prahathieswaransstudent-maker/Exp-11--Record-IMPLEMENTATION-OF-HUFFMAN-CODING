@@ -1,33 +1,37 @@
-Huffman Coding
-Aim
 
+# Huffman Coding
+
+
+## Developed By:
+### Name : Prahathieswaran S
+### Register No : 212225240107
+
+## Aim
 To implement Huffman coding to compress the data using Python programming.
 
-Software Required
-Anaconda - Python 3.7
-Algorithm
-Step 1:
+## Software Required
+1. Anaconda - Python 3.7
 
+## Algorithm
+
+### Step 1:
 Get the input string and store it in a variable.
 
-Step 2:
-
+### Step 2:
 Calculate the frequency of occurrence of each character in the input string using a dictionary.
 
-Step 3:
-
+### Step 3:
 Create tree nodes for each character along with its corresponding frequency.
 
-Step 4:
-
+### Step 4:
 Sort the nodes based on their frequencies. Select the two nodes with the smallest frequencies and combine them into a new node. Repeat this process until only one node remains. The final node represents the Huffman tree.
 
-Step 5:
+### Step 5:
+Generate Huffman codes by traversing the Huffman tree. Assign `0` to the left branch and `1` to the right branch. Finally, print each character along with its corresponding Huffman code.
 
-Generate Huffman codes by traversing the Huffman tree. Assign 0 to the left branch and 1 to the right branch. Finally, print each character along with its corresponding Huffman code.
+## Program
 
-Program
-python
+\```python
 # Step 1: Get the input string
 input_string = "Prahathieswaran S"
 
@@ -45,15 +49,11 @@ nodes = [[char, freq] for char, freq in frequency.items()]
 
 # Step 4: Main function to implement Huffman coding
 while len(nodes) > 1:
-
-    # Sort nodes based on frequency
     nodes = sorted(nodes, key=lambda x: x[1])
 
-    # Pick two smallest nodes
     left = nodes.pop(0)
     right = nodes.pop(0)
 
-    # Create a new node with combined frequency
     new_node = [[left, right], left[1] + right[1]]
     nodes.append(new_node)
 
@@ -78,19 +78,21 @@ print("-------------------------")
 
 for char, code in huffman_codes.items():
     print(f"    {repr(char)}    |    {code}")
+\```
 
-Output
-Print the characters and their Huffman codes
+## Output
 
-Input:
+### Print the characters and their Huffman codes
 
-text
+**Input:**
+\```
 Prahathieswaran S
+\```
 
+**Output:**
+The program displays each character along with its corresponding Huffman code.
 
-Output:
-
-text
+\```
 Character | Huffman Code
 -------------------------
     'P'    |    1100
@@ -105,10 +107,10 @@ Character | Huffman Code
     'n'    |    1001
     ' '    |    101
     'S'    |    1110
+\```
 
+**Note:** The exact Huffman codes may vary depending on the order in which characters with equal frequencies are processed.
 
-Note: The exact Huffman codes may vary depending on the order in which characters with equal frequencies are processed.
+## Result
 
-Result
-
-Thus, Huffman coding was successfully implemented using Python programming to compress data. The algorithm generates variable-length binary codes based on the frequency of occurrence of each character. Frequently occurring characters are assigned shorter codes, while less frequently occurring characters are assigned longer codes.
+Thus, Huffman coding was successfully implemented using Python programming. The algorithm generates variable-length binary codes based on the frequency of occurrence of each character. Frequently occurring characters are assigned shorter codes, while less frequently occurring characters are assigned longer codes.
